@@ -3,6 +3,13 @@
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Menu links to a folded list (#products, #work) open it */
+  var openFold = function () {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; }
+  };
+  window.addEventListener("hashchange", openFold); openFold();
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (el) {
     el.textContent = new Date().getFullYear();
   });

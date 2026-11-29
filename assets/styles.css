@@ -492,11 +492,17 @@ a:hover { color: var(--plum); text-decoration-thickness: 2px; }
 .fold summary::-webkit-details-marker { display: none; }
 .fold summary::after { content: "+"; font: 400 22px/1 var(--sans); color: var(--plum); }
 .fold[open] summary::after { content: "–"; }
-.fold__list { padding-bottom: 14px; display: grid; gap: 2px; }
-.fold__list a { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 8px 0; text-decoration: none; }
-.fold__list b { font-weight: 600; color: var(--plum); min-width: 120px; }
-.fold__list span { font-size: 14px; color: var(--muted); }
-.fold__list a:hover b { text-decoration: underline; }
+.fold__list { padding-bottom: 12px; display: grid; }
+.fold__list li + li { border-top: 1px dashed var(--line); }
+.fold__list a { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 12px; padding: 11px 0; text-decoration: none; }
+.fold__list a::before { content: ""; grid-row: 1 / span 2; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--dot, var(--plum)); }
+.fold__list b { font-weight: 600; font-size: 16px; color: var(--ink); }
+.fold__list b em { margin-left: 6px; font: 500 10.5px/1 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fold__list span { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.fold__list a:hover b { color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; }
+.dot--dispatch { --dot: #2F5BEA; } .dot--service { --dot: #EA580C; } .dot--build { --dot: #B45309; } .dot--property { --dot: #0F766E; }
+.dot--practice { --dot: #4F46E5; } .dot--insurance { --dot: #0369A1; } .dot--spa { --dot: #DB2777; } .dot--me { --dot: #6D28D9; }
+.dot--mdsky { --dot: #E8B04A; } .dot--pawtner { --dot: #C4566E; } .dot--ireneos { --dot: #C084FC; } .dot--squimsy { --dot: #7A2E8E; }
 
 /* Services, visual */
 .svcgroup { margin-top: 30px; padding: clamp(18px, 3vw, 28px); border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
