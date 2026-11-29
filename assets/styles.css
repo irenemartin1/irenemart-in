@@ -468,26 +468,35 @@ a:hover { color: var(--plum); text-decoration-thickness: 2px; }
 .hero2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-bottom: clamp(28px, 4vw, 44px); }
 .hero2 .hero__lede { max-width: 54ch; }
 .hero2__cta { margin-top: 26px; }
-/* Portrait as an old painting: carved gilded frame, bead molding, dark liner, brass plaque */
-.hero2__photo { position: relative; margin: 0; max-width: 360px; justify-self: end; width: 100%; }
-.frame { position: relative; padding: 22px; border-radius: 3px;
-  background: linear-gradient(135deg, #6e4f17 0%, #e8c46b 14%, #9a7224 28%, #f6dc8f 44%, #a17826 58%, #edd082 74%, #6e4f17 100%);
-  box-shadow: inset 0 0 0 2px #4d3710, inset 0 0 0 7px #d9b65e, inset 0 0 0 9px #6b4c17, inset 0 0 18px 10px rgba(77, 55, 16, .35),
-    0 2px 0 #3e2c0c, 0 36px 60px -30px rgba(31, 26, 38, .7); }
-.frame::before { content: ""; position: absolute; inset: 11px; border: 3px dotted rgba(84, 58, 16, .55); border-radius: 2px; pointer-events: none; }
-.frame::after { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none;
-  background: radial-gradient(circle at 0 0, rgba(255, 240, 190, .55), transparent 22%), radial-gradient(circle at 100% 100%, rgba(60, 40, 8, .35), transparent 30%); mix-blend-mode: soft-light; }
-.frame__liner { padding: 7px; background: #1d150b; box-shadow: 0 0 0 2px #b8913c, inset 0 0 10px rgba(0, 0, 0, .8); }
-.frame__liner img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; filter: sepia(.12) saturate(1.05) contrast(1.04); box-shadow: inset 0 0 40px rgba(0, 0, 0, .5); }
-.plaque { width: max-content; max-width: 90%; margin: 14px auto 0; padding: 7px 18px 8px; text-align: center; border-radius: 3px;
-  background: linear-gradient(180deg, #f3dc95, #c99b3e 55%, #a87c2a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 3px 8px -3px rgba(31, 26, 38, .5);
-  font: 600 15px/1.2 var(--serif); color: #3b2a0c; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(255, 240, 200, .6); }
-.plaque span { display: block; margin-top: 2px; font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #5a4214; }
+/* Portrait as a plate in an old book: cream mat, double hairline in ink and plum, a quiet caption */
+.hero2__photo { position: relative; margin: 0; max-width: 340px; justify-self: end; width: 100%; }
+.frame { position: relative; padding: 12px; background: var(--paper); border: 1px solid var(--line);
+  box-shadow: 0 0 0 5px var(--cream), 0 0 0 6px var(--line), 0 28px 44px -30px rgba(31, 26, 38, .5); }
+.frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(74, 37, 101, .22); pointer-events: none; }
+.frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; filter: saturate(.96); }
+.plate { margin-top: 16px; text-align: center; font: 600 16px/1.2 var(--serif); color: var(--ink); }
+.plate span { display: block; margin-top: 4px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 900px) {
   .hero2 { grid-template-columns: 1fr; }
-  .hero2__photo { justify-self: center; max-width: 290px; }
-  .frame { padding: 18px; }
+  .hero2__photo { justify-self: center; max-width: 260px; }
 }
+
+/* eBuilt summary + folded lists */
+.summary__list { margin-top: 18px; display: grid; gap: 12px; max-width: 720px; }
+.summary__list li { font-size: 15.5px; color: var(--ink-2); padding-left: 16px; border-left: 2px solid var(--lilac); }
+.summary__list b { color: var(--ink); font-weight: 600; }
+.fold { margin-top: 18px; max-width: 720px; border-top: 1px solid var(--line); }
+.fold + .fold { margin-top: 0; }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 52px; font: 600 17px/1.2 var(--serif); color: var(--ink); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "+"; font: 400 22px/1 var(--sans); color: var(--plum); }
+.fold[open] summary::after { content: "–"; }
+.fold__list { padding-bottom: 14px; display: grid; gap: 2px; }
+.fold__list a { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 8px 0; text-decoration: none; }
+.fold__list b { font-weight: 600; color: var(--plum); min-width: 120px; }
+.fold__list span { font-size: 14px; color: var(--muted); }
+.fold__list a:hover b { text-decoration: underline; }
 
 /* Services, visual */
 .svcgroup { margin-top: 30px; padding: clamp(18px, 3vw, 28px); border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
@@ -514,10 +523,7 @@ a:hover { color: var(--plum); text-decoration-thickness: 2px; }
 @media (max-width: 520px) { .svcs { grid-template-columns: 1fr; } .svc { padding: 14px; } }
 @media (max-width: 600px) {
   .hero2__cta .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
-  .hero2__photo { max-width: 260px; }
-  .frame { padding: 16px; }
-  .frame::before { inset: 8px; }
-  .frame__liner { padding: 5px; }
+  .hero2__photo { max-width: 240px; }
 }
 
 /* ── Products (eBuilt industry software) ── one card per product; color per product via --acc */
