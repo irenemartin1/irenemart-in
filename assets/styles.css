@@ -568,3 +568,28 @@ a:hover { color: var(--plum); text-decoration-thickness: 2px; }
 .me__tag { font: 500 12px/1 var(--mono); color: #6D28D9; letter-spacing: .04em; }
 .me .title { margin-top: 8px; }
 .me p:last-child { margin-top: 10px; font-weight: 500; }
+
+/* My system (eBuilt.me): the app Irene runs her own life on */
+.me { background: var(--night); color: var(--cream); padding: clamp(56px, 8vw, 96px) 0; overflow: hidden; }
+.me__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.me__kicker { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #c9b4f0; }
+.me__title { margin-top: 14px; color: var(--cream); }
+.me__lede { margin-top: 14px; max-width: 560px; font-size: 16.5px; line-height: 1.6; color: rgba(252, 249, 243, .82); }
+.me__lede b { color: #fff; font-weight: 600; }
+.me__list { margin-top: 18px; display: grid; gap: 8px; }
+.me__list li { position: relative; padding-left: 20px; font-size: 15px; color: rgba(252, 249, 243, .9); }
+.me__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: #a78bfa; }
+.me__cta { margin-top: 26px; }
+.me__phones { display: flex; gap: 18px; align-items: flex-start; }
+.me__phones .phone { width: 200px; }
+.me__phones .phone:nth-child(2) { margin-top: 48px; transform: rotate(2deg); }
+.me__phones .phone:first-child { transform: rotate(-2deg); }
+.me .phone__btn { background: #0d0a12; }
+.me .phone figcaption { color: rgba(252, 249, 243, .6); }
+@media (max-width: 900px) {
+  .me__grid { grid-template-columns: 1fr; }
+  .me__phones { justify-content: center; }
+  .me__phones .phone { width: 42vw; max-width: 190px; }
+  .me__phones .phone:nth-child(2) { margin-top: 32px; }
+}
+.dot--groomer { --dot: #C4566E; } .dot--electrician { --dot: #EA580C; }
