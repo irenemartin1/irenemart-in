@@ -593,3 +593,10 @@ a:hover { color: var(--plum); text-decoration-thickness: 2px; }
   .me__phones .phone:nth-child(2) { margin-top: 32px; }
 }
 .dot--groomer { --dot: #C4566E; } .dot--electrician { --dot: #EA580C; }
+
+/* r20: "What we make" list matches ebuilt.app */
+.dot--insurance { --dot: #0A2540; } .dot--frontdesk { --dot: #0284C7; } .dot--custom { --dot: #16A34A; }
+.summary__list li[class*="dot--"] { border-left: 3px solid var(--dot); }
+.summary__list li a { color: inherit; text-decoration: none; }
+.summary__list li a:hover b, .summary__list li a:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+.summary__more { margin-top: 1rem; font-size: .9rem; opacity: .75; }
