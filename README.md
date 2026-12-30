@@ -7,7 +7,7 @@ Founder page and free business lessons for Irene Martin. Static site, no build s
 ```
 index.html            First page
 learn/                Lesson index and one folder per lesson
-free/                 Everything free, in one list
+free/                 Free things, in one list
 assets/book.css       Look of every page above (old illustrated book: cream and plum)
 assets/book.js        Screenshot preview only
 assets/plates/        Original engraved drawings, made for this site
