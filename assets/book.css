@@ -133,23 +133,21 @@ b { font-weight: 600; }
 .toc i { flex: 1; min-width: 20px; border-bottom: 2px dotted var(--plum-2); transform: translateY(-4px); }
 .toc span { color: var(--ink-2); text-align: right; }
 
-/* Night chapter */
-.night { background: var(--night); color: #efe6f4; padding: clamp(48px, 7vw, 92px) 0; }
-.night a:not(.btn) { color: var(--lilac); }
-.night__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px clamp(30px, 6vw, 80px); align-items: center; }
-.night p { margin-top: 16px; max-width: 50ch; color: #d5cadd; }
-.night .btn { background: var(--ochre); color: var(--night); }
-.night .btn:hover { background: var(--paper); }
-.night .btn--line { background: transparent; color: var(--lilac); box-shadow: inset 0 0 0 1.5px var(--lilac); }
-.night .btn--line:hover { background: var(--plum); color: #fff; }
-.night .acts { margin-top: 26px; }
+/* Night chapter: the neighbors, the app and Kids */
+.night { background: var(--night); color: #efe6f4; padding: clamp(34px, 4.6vw, 58px) 0; }
+.night__in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(30px, 5vw, 64px); align-items: center; }
+.night .h2 { font-size: clamp(31px, 3.8vw, 44px); }
+.night__in p { margin-top: 13px; max-width: 52ch; color: #d5cadd; }
+.night__in a { color: var(--lilac); }
 .night :focus-visible { outline-color: var(--ochre); }
-.phones { display: flex; justify-content: center; gap: 18px; }
-.phones figure { width: 46%; max-width: 210px; }
-.phones figure + figure { margin-top: 46px; }
-.phones button { display: block; width: 100%; padding: 7px; border: 0; border-radius: 26px; background: #0d0a12; box-shadow: 0 0 0 1px #54426a; cursor: zoom-in; }
-.phones img { width: 100%; border-radius: 20px; }
-.phones figcaption { margin-top: 12px; text-align: center; font: italic 400 19px/1.3 var(--fell); color: #d5cadd; }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 158px)); justify-content: center; gap: 14px; }
+.phones button { display: block; width: 100%; padding: 4px; border: 0; border-radius: 18px; background: #0d0a12; box-shadow: 0 0 0 1px #54426a; cursor: zoom-in; }
+.phones img { width: 100%; aspect-ratio: 378 / 775; object-fit: cover; object-position: top; border-radius: 14px; }
+.phones figcaption { margin-top: 8px; text-align: center; font: italic 400 20px/1.2 var(--fell); }
+.night__in .tiny { margin: 8px auto 0; text-align: center; font-size: 15.5px; }
+.kids { margin-top: clamp(26px, 3.4vw, 40px); padding: 18px clamp(18px, 3vw, 34px); display: grid; grid-template-columns: 150px 1fr auto; gap: 8px clamp(18px, 3vw, 36px); align-items: center; background: var(--paper); color: var(--ink); border-radius: 3px; }
+.kids h3 { font-size: 34px; line-height: 1.05; }
+.kids div p { margin-top: 6px; max-width: 62ch; color: var(--ink-2); }
 
 /* Two smaller plates */
 .pair { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(28px, 5vw, 64px); }
@@ -244,6 +242,10 @@ b { font-weight: 600; }
   .open__txt > p { font-size: 18.5px; }
   .duo > div { grid-template-columns: 104px 1fr; gap: 16px; }
   .duo img { width: 104px; height: 104px; }
+  .kids { grid-template-columns: 96px 1fr; }
+  .kids div { display: contents; }
+  .kids h3 { font-size: 30px; }
+  .kids div p, .kids .when { grid-column: 1 / -1; }
   .index__in { columns: 2; column-gap: 22px; }
   .index h3 { font-size: 21px; }
   .index a { font-size: 16px; line-height: 1.35; padding: 8px 0; }
