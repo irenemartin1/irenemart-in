@@ -11,7 +11,6 @@ free/                 Free things, in one list
 assets/book.css       Look of every page above (old illustrated book: cream and plum)
 assets/book.js        Screenshot preview only
 assets/plates/        Original engraved drawings, made for this site
-assets/styles.css     Older look, still used by resume/
 _headers              Cloudflare Pages security headers
 ```
 
