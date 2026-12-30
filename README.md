@@ -1,21 +1,18 @@
-# Irene Martin — Technical Systems Portfolio
+# Irene Martin: irenemart.in
 
-Personal technical portfolio for Irene Martin (Orlando, FL). Static site, no build step, no runtime dependencies, no external requests (system fonts only).
-
-Kept separate from the M.D. Sky production app and the eBuilt.app marketing site.
+Founder page and free business lessons for Irene Martin. Static site, no build step, no outside requests (fonts and drawings are in the repo).
 
 ## Structure
 
 ```
-index.html            All page sections (hero → closing)
-assets/styles.css     Design system and layout
-assets/main.js        Interactions: nav, reveals, layer model, role diagram,
-                      booking pipeline, troubleshooting walkthrough
-assets/og-image.png   Social sharing image (1200×630)
-assets/apple-touch-icon.png
-favicon.svg
-_headers              Cloudflare Pages security headers (CSP, nosniff, frame-deny)
-robots.txt
+index.html            First page
+learn/                Lesson index and one folder per lesson
+free/                 Everything free, in one list
+assets/book.css       Look of every page above (old illustrated book: cream and plum)
+assets/book.js        Screenshot preview only
+assets/plates/        Original engraved drawings, made for this site
+assets/styles.css     Older look, still used by resume/
+_headers              Cloudflare Pages security headers
 ```
 
 ## Run locally
