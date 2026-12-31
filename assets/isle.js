@@ -155,11 +155,11 @@
   }
   var BITSRC = '/assets/plates/isle-bits.webp?v=1';
 
-  function size() { var w = box.clientWidth, k = Math.min(2, window.devicePixelRatio || 1) * ease; W = Math.max(2, Math.min(P.w * 1.25, Math.round(w * k))); H = Math.round(W * P.h / P.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } sized = w; }
+  function size() { var w = box.clientWidth, r = Math.min(2, window.devicePixelRatio || 1), k = Math.max(Math.min(r, 1.3), r * ease); W = Math.max(2, Math.min(P.w * 1.25, Math.round(w * k))); H = Math.round(W * P.h / P.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } sized = w; }
   function tick(now) {
     raf = 0; if (!on || paused || !seen || document.hidden) { last = 0; return; }
-    var d = last ? Math.min(.05, (now - last) / 1000) : .016; slow = last && now - last > 34 ? slow + 1 : Math.max(0, slow - .5); last = now;
-    if (slow > 40 && ease > .5) { ease -= .2; slow = 0; sized = 0; }                                   // a slow phone gets a slightly softer picture and keeps its speed
+    var d = last ? Math.min(.05, (now - last) / 1000) : .016; slow = last && now - last > 45 ? slow + 1 : Math.max(0, slow - .5); last = now;
+    if (slow > 60 && ease > .7) { ease -= .2; slow = 0; sized = 0; }                                   // a slow phone gets a slightly softer picture (never under 1.3x) and keeps its speed
     t += d;
     for (var k in boost) boost[k] += ((hot[k] ? 1 : 0) - boost[k]) * Math.min(1, d * 5);
     beamT += d * (.55 + 1.5 * boost.light); wingT += d * (9.5 + 11 * (Math.pow(Math.max(0, Math.sin(t * .37)), 2) * .5 + boost.polly)); gearT += d * (1.5 + 5 * boost.otto); blink -= d; if (blink < 0) blink = 2.6 + 3.2 * Math.abs(Math.sin(t * 7.3));
