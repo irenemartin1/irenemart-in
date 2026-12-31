@@ -49,6 +49,13 @@ b { font-weight: 600; }
 .open__txt .acts { margin-top: 26px; }
 .front__oval { width: clamp(190px, 23vw, 270px); aspect-ratio: 4 / 5; margin: 7px; padding: 9px; border-radius: 50%; border: 2px solid var(--plum); outline: 1px solid var(--plum); outline-offset: 5px; }
 .front__oval img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; border-radius: 50%; }
+.draw { position: relative; }
+.draw__pic { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--cream-2); }
+.draw__cv { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.draw__cv.is-done { visibility: hidden; }
+.draw.is-waiting img { opacity: 0; }
+.draw__pen { position: absolute; left: 0; top: -90px; opacity: 0; pointer-events: none; transition: opacity .3s; filter: drop-shadow(2px 3px 2px rgba(42, 26, 54, .3)); }
+.draw__pen.is-on { opacity: 1; }
 
 /* The island: a map of the page */
 .isle { position: relative; margin-top: clamp(18px, 3vw, 34px); }
@@ -241,6 +248,7 @@ b { font-weight: 600; }
   .open h1 { font-size: clamp(26px, 9.2vw, 46px); line-height: 1.02; text-wrap: wrap; }
   .open__me { grid-column: 2; grid-row: 1; }
   .front__oval { width: clamp(96px, 32vw, 150px); padding: 5px; border-width: 1.5px; outline-offset: 3px; margin: 5px; }
+  .draw__pen { width: 40px; height: 60px; top: -60px; }
   .open__txt > p { grid-column: 1 / -1; font-size: 18.5px; }
   .duo > div { grid-template-columns: 104px 1fr; gap: 16px; }
   .duo img { width: 104px; height: 104px; }
