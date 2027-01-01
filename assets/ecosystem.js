@@ -200,12 +200,13 @@
   /* Auto: the deck turns its own pages */
   var auto = $("[data-auto]"), timer = 0;
   function play(on) {
-    clearInterval(timer); timer = 0;
+    clearTimeout(timer); timer = 0;
     auto.setAttribute("aria-pressed", String(on));
-    if (on) timer = setInterval(function () {
-      if (box.open || document.hidden) return;
-      if (at === slides.length - 1) play(false); else go(at + 1, true);
-    }, 13000);
+    if (on) timer = setTimeout(function turn() {
+      if (box.open || document.hidden) { timer = setTimeout(turn, 2000); return; }
+      if (at === slides.length - 1) return play(false);
+      go(at + 1, true); play(true);
+    }, +slides[at].dataset.dwell || 13000);
   }
   auto.addEventListener("click", function () { play(!timer); });
   $("[data-exit]").addEventListener("click", function () { play(false); });
@@ -224,6 +225,65 @@
     function press() { still(false); mach.forEach(function (m) { m.setCurrentTime(6.25); }); }
     y.addEventListener("click", press);
     y.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); press(); } });
+  });
+
+  /* Reels: the site tour and the HQ run-through. A cursor walks from stop to stop while the reel is on screen. */
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-reel]").forEach(function (reel) {
+    var all = function (s) { return Array.prototype.slice.call(reel.querySelectorAll(s)); };
+    var stops = all(".stopp"), navs = all(".hqn"), hq = navs.length > 0, n = hq ? navs.length : stops.length;
+    var pages = all(".pg"), cur = reel.querySelector(".cur"), url = reel.querySelector(".lap__bar span");
+    var scr = reel.querySelector(".lap__scr"), ph = reel.querySelector(".ph"), pimg = ph && ph.querySelector("img");
+    var dots = Array.prototype.slice.call(reel.parentNode.querySelectorAll(".dot")), dwell = +reel.dataset.reel, k = -1, t = [], on = false;
+    function later(f, ms) { t.push(setTimeout(f, ms)); }
+    function point(x, y) { cur.style.left = x + "%"; cur.style.top = y + "%"; }
+    function click() { cur.classList.remove("hit"); void cur.getBoundingClientRect(); cur.classList.add("hit"); }
+    function spot(el, f) {
+      var i = 0, j = 0, e = el;
+      while (e && e !== scr) { i += e.offsetLeft; j += e.offsetTop; e = e.offsetParent; }
+      point((i + el.offsetWidth * (f || .5)) / scr.offsetWidth * 100, (j + el.offsetHeight * .6) / scr.offsetHeight * 100);
+    }
+    function type(txt) {
+      if (calm) { url.textContent = txt; return; }
+      url.textContent = "";
+      txt.split("").forEach(function (c, i) { later(function () { url.textContent += c; }, 260 * i / txt.length * 2); });
+    }
+    function show(i) {
+      t.forEach(clearTimeout); t = [];
+      k = (i + n) % n;
+      var list = hq ? pages : stops;
+      function swap() {
+        list.forEach(function (e, q) { e.classList.toggle("is-on", q === k); });
+        navs.forEach(function (e, q) { e.classList.toggle("is-on", q === k); });
+        dots.forEach(function (e, q) { if (q === k) e.setAttribute("aria-current", "true"); else e.removeAttribute("aria-current"); });
+      }
+      if (hq) {
+        spot(navs[k]); later(click, calm ? 0 : 620); later(swap, calm ? 0 : 720);
+        var tgt = pages[k].querySelector(".vid em, .sw i, .todo li, .row b");
+        if (!calm && tgt) { later(function () { spot(tgt); }, 1500); later(function () { click(); pages[k].classList.add("did"); }, 2250); }
+        pages.forEach(function (p) { p.classList.remove("did"); });
+      } else {
+        var s = stops[k]; swap(); type(s.dataset.url);
+        s.querySelectorAll("img").forEach(function (m) { m.loading = "eager"; });
+        s.classList.remove("two");
+        point(70, 92); later(function () { point(+s.dataset.x, +s.dataset.y); }, 500); later(click, 1500);
+        if (s.children.length > 1) later(function () { s.classList.add("two"); }, 1750);
+        ph.classList.toggle("is-on", !!s.dataset.phone);
+        if (s.dataset.phone) { pimg.classList.remove("roll");
+          pimg.onload = function () {
+            pimg.style.setProperty("--roll", -Math.max(0, pimg.offsetHeight - ph.clientHeight) + "px");
+            pimg.classList.add("roll");
+          };
+          pimg.src = s.dataset.phone; }
+      }
+      if (on && !calm) later(function () { show(k + 1); }, dwell);
+    }
+    navs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+    dots.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+    new IntersectionObserver(function (e) {
+      var was = on; on = e[e.length - 1].isIntersecting;
+      if (on && !was) show(0); else if (!on) { t.forEach(clearTimeout); t = []; }
+    }, { threshold: .3 }).observe(reel);
   });
 
   addEventListener("resize", fit);
