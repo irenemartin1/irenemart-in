@@ -22,7 +22,7 @@ _headers              Cloudflare Pages security headers
 
 Each `<section data-slide>` in `ecosystem/index.html` is one scrolling section and one slide. Add, move or remove a
 section and both change. Notes at the top of that file explain the status labels. Keys while presenting: arrows or
-space to move, 1 to 5 for chapters, Home, End, Esc. `/ecosystem/#slide-4` opens the presentation on slide 4.
+space to move, 1 to 6 for chapters, Home, End, Esc. `/ecosystem/#slide-4` opens the presentation on slide 4.
 
 ## Run locally
 

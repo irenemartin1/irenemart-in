@@ -27,11 +27,15 @@
   /* Picture viewer */
   var box = $("#box"), big = box.querySelector("img");
   document.querySelectorAll("[data-zoom]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var s = b.querySelector("img");
-      big.src = s.currentSrc || s.src; big.alt = s.alt;
+    b.addEventListener("click", function (e) {
+      var s = b.querySelector("img"), r = s.getBoundingClientRect(), pan = big.parentNode;
+      /* open big pictures at the spot that was tapped */
+      var fx = e.clientX ? (e.clientX - r.left) / r.width : 0, fy = e.clientY ? (e.clientY - r.top) / r.height : 0;
+      function aim() { pan.scrollLeft = fx * big.offsetWidth - pan.clientWidth / 2; pan.scrollTop = fy * big.offsetHeight - pan.clientHeight / 2; }
+      big.onload = aim;
+      big.src = s.dataset.full || s.currentSrc || s.src; big.alt = s.alt;
       box.classList.toggle("is-full", b.dataset.zoom === "full");
-      box.showModal();
+      box.showModal(); aim();
     });
   });
   box.querySelector("button").addEventListener("click", function () { box.close(); });
@@ -192,6 +196,42 @@
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
   }, { passive: true });
+
+  /* Auto: the deck turns its own pages */
+  var auto = $("[data-auto]"), timer = 0;
+  function play(on) {
+    clearInterval(timer); timer = 0;
+    auto.setAttribute("aria-pressed", String(on));
+    if (on) timer = setInterval(function () {
+      if (box.open || document.hidden) return;
+      if (at === slides.length - 1) play(false); else go(at + 1, true);
+    }, 13000);
+  }
+  auto.addEventListener("click", function () { play(!timer); });
+  $("[data-exit]").addEventListener("click", function () { play(false); });
+
+  /* The machine: pause it, and keep it still for people who ask for less motion */
+  var mach = document.querySelectorAll(".mach"), pause = $("[data-pause]");
+  function still(on) {
+    mach.forEach(function (m) { if (on) { m.pauseAnimations(); m.setCurrentTime(4); } else m.unpauseAnimations(); });
+    pause.setAttribute("aria-pressed", String(on)); pause.textContent = on ? "Start the machine" : "Pause";
+  }
+  pause.addEventListener("click", function () { still(pause.getAttribute("aria-pressed") !== "true"); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) still(true);
+
+  /* Try my job: sample cards to approve or send back */
+  var job = $("[data-try]"), card = job.querySelector(".try__card"), out = job.querySelector(".try__out"), jn = 0;
+  var jobs = [["eBuilt.app", "A short video with Otto"], ["Insurance OS", "A lesson with Polly"], ["eBuilt.me", "A new wallpaper for the month"], ["eBuilt.me Kids", "A page to print and fold"]];
+  function deal() { card.querySelector("span").textContent = jobs[jn][0]; card.querySelector("b").textContent = jobs[jn][1]; card.className = "try__card"; }
+  function answer(yes) {
+    if (card.className !== "try__card") return;
+    card.classList.add(yes ? "goes" : "back");
+    out.textContent = yes ? "Out it goes, through the " + jobs[jn][0] + " door." : "Back to the crew, with my note.";
+    jn = (jn + 1) % jobs.length; setTimeout(deal, 1100);
+  }
+  job.querySelector("[data-yes]").addEventListener("click", function () { answer(true); });
+  job.querySelector("[data-change]").addEventListener("click", function () { answer(false); });
+  deal();
 
   addEventListener("resize", fit);
   addEventListener("load", fit);
