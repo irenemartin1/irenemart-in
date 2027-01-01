@@ -213,25 +213,18 @@
   /* The machine: pause it, and keep it still for people who ask for less motion */
   var mach = document.querySelectorAll(".mach"), pause = $("[data-pause]");
   function still(on) {
-    mach.forEach(function (m) { if (on) { m.pauseAnimations(); m.setCurrentTime(4); } else m.unpauseAnimations(); });
-    pause.setAttribute("aria-pressed", String(on)); pause.textContent = on ? "Start the machine" : "Pause";
+    mach.forEach(function (m) { if (on) { m.pauseAnimations();  } else m.unpauseAnimations(); });
+    pause.setAttribute("aria-pressed", String(on)); pause.setAttribute("aria-label", on ? "Play the picture" : "Pause the picture");
   }
   pause.addEventListener("click", function () { still(pause.getAttribute("aria-pressed") !== "true"); });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) still(true);
 
-  /* Try my job: sample cards to approve or send back */
-  var job = $("[data-try]"), card = job.querySelector(".try__card"), out = job.querySelector(".try__out"), jn = 0;
-  var jobs = [["eBuilt.app", "A short video with Otto"], ["Insurance OS", "A lesson with Polly"], ["eBuilt.me", "A new wallpaper for the month"], ["eBuilt.me Kids", "A page to print and fold"]];
-  function deal() { card.querySelector("span").textContent = jobs[jn][0]; card.querySelector("b").textContent = jobs[jn][1]; card.className = "try__card"; }
-  function answer(yes) {
-    if (card.className !== "try__card") return;
-    card.classList.add(yes ? "goes" : "back");
-    out.textContent = yes ? "Out it goes, through the " + jobs[jn][0] + " door." : "Back to the crew, with my note.";
-    jn = (jn + 1) % jobs.length; setTimeout(deal, 1100);
-  }
-  job.querySelector("[data-yes]").addEventListener("click", function () { answer(true); });
-  job.querySelector("[data-change]").addEventListener("click", function () { answer(false); });
-  deal();
+  /* The green button on the desk sends the next one out */
+  document.querySelectorAll(".mach [data-yes]").forEach(function (y) {
+    function press() { still(false); mach.forEach(function (m) { m.setCurrentTime(6.25); }); }
+    y.addEventListener("click", press);
+    y.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); press(); } });
+  });
 
   addEventListener("resize", fit);
   addEventListener("load", fit);
