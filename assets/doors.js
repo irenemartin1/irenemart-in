@@ -3,7 +3,7 @@
   "use strict";
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function day(s) { var d = s.split("-"); return new Date(+d[0], d[1] - 1, +d[2]); }
-  function pic(n, lazy) { var i = make("img"); i.alt = ""; if (lazy) i.loading = "lazy"; i.width = i.height = 220; i.src = (window.OFFER_PICS || "/assets/offers/") + n + ".webp"; return i; }
+  function pic(n, lazy) { var i = make("img"); i.alt = ""; if (lazy) i.loading = "lazy"; i.width = i.height = 220; i.src = (window.OFFER_PICS || "/assets/offers/") + n + ".webp?v=2"; return i; }
   var now = new Date();
   function card(o) {
     var x = o[8] || {}, c = make(o[6] ? "a" : "div", "of");
