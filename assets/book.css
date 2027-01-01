@@ -281,3 +281,12 @@ b { font-weight: 600; }
 @media print { .head, .acts, .next { display: none; } body, .page { background: #fff; border: 0; } }
 .toc section .h2, .toc .h2 { margin: 44px 0 8px; font-size: clamp(30px, 3.8vw, 42px); }
 @media (max-width: 380px) { .head__name { font-size: 18px; } .head__in { gap: 6px; } .nav { gap: 10px; } .nav a { font-size: 14.5px; } .head { --gutter: 14px; } .tag { font-size: 16px; padding: 5px 8px 6px; } }
+
+/* Everything we offer, on the first page */
+.all__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; }
+.all__pic { display: block; margin-top: 30px; padding: clamp(6px, 1vw, 14px); background: var(--paper); border: 1.5px solid var(--plum); outline: 1px solid var(--plum); outline-offset: 4px; }
+.all__pic img { width: 100%; }
+.lesson .when { font-size: 19px; margin-top: 10px; color: var(--plum); }
+.kids .btn { white-space: nowrap; }
+@media (max-width: 600px) { .lesson:has(.when) img { grid-row: span 3; } .kids .btn { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .lessons { grid-template-columns: minmax(0, 1fr); } .lesson:has(.when) { grid-template-columns: 104px minmax(0, 1fr); gap: 0 14px; } .lesson:has(.when) h3 { font-size: 22px; } }

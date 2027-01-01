@@ -1,4 +1,13 @@
-/* Only the screenshot preview needs a script; everything else works without it. */
+/* Words that change, or step aside, on a date */
+(function () {
+  "use strict";
+  function day(s) { var d = s.split("-"); return new Date(+d[0], d[1] - 1, +d[2]); }
+  var now = new Date();
+  document.querySelectorAll("[data-on]").forEach(function (e) { if (now >= day(e.dataset.on)) e.textContent = e.dataset.then; });
+  document.querySelectorAll("[data-until]").forEach(function (e) { if (now >= day(e.dataset.until)) e.hidden = true; });
+})();
+
+/* The screenshot preview. */
 (function () {
   "use strict";
   var box = document.getElementById("box");
