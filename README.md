@@ -11,12 +11,17 @@ free/                 Free things, in one list
 ecosystem/            Everything in one place: scrolls as a page, plays as a full-screen presentation
 assets/ecosystem.css  Look of /ecosystem only (on top of book.css)
 assets/ecosystem.js   Chapter rail, picture viewer, presentation mode
-assets/ecosystem/     Real product screenshots, and everything-we-offer.webp (the offer catalog)
+assets/ecosystem/     Real product screenshots
 assets/book.css       Look of every page above (old illustrated book: cream and plum)
 assets/book.js        Screenshot preview only
 assets/plates/        Original engraved drawings, made for this site
 _headers              Cloudflare Pages security headers
 ```
+
+## Updating the offers
+
+All offers, prices and dates are in `assets/offers.js`. The five doors on the first page and on `/ecosystem` are
+drawn from it, so one edit changes both.
 
 ## Updating /ecosystem
 

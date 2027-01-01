@@ -17,13 +17,6 @@
     }
   });
 
-  /* The catalog picture: show the marked space while the file is missing */
-  var cat = $("[data-catalog]"), catImg = cat.querySelector("img");
-  function missing() { cat.classList.add("is-empty"); fit(); }
-  catImg.addEventListener("error", missing);
-  catImg.addEventListener("load", function () { cat.classList.remove("is-empty"); fit(); });
-  if (catImg.complete && !catImg.naturalWidth) missing();
-
   /* Picture viewer */
   var box = $("#box"), big = box.querySelector("img");
   document.querySelectorAll("[data-zoom]").forEach(function (b) {
