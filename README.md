@@ -8,11 +8,21 @@ Founder page and free business lessons for Irene Martin. Static site, no build s
 index.html            First page
 learn/                Lesson index and one folder per lesson
 free/                 Free things, in one list
+ecosystem/            Everything in one place: scrolls as a page, plays as a full-screen presentation
+assets/ecosystem.css  Look of /ecosystem only (on top of book.css)
+assets/ecosystem.js   Chapter rail, picture viewer, presentation mode
+assets/ecosystem/     Real product screenshots, and everything-we-offer.webp (the offer catalog)
 assets/book.css       Look of every page above (old illustrated book: cream and plum)
 assets/book.js        Screenshot preview only
 assets/plates/        Original engraved drawings, made for this site
 _headers              Cloudflare Pages security headers
 ```
+
+## Updating /ecosystem
+
+Each `<section data-slide>` in `ecosystem/index.html` is one scrolling section and one slide. Add, move or remove a
+section and both change. Notes at the top of that file explain the status labels. Keys while presenting: arrows or
+space to move, 1 to 5 for chapters, Home, End, Esc. `/ecosystem/#slide-4` opens the presentation on slide 4.
 
 ## Run locally
 
