@@ -5,7 +5,7 @@
    on:    "2027-01-04" the status goes away on that day.   until: "2027-02-01" the offer leaves on that day.
    Keep free things first, then the lowest price. */
 window.OFFERS = [
-  { id: "app", name: "eBuilt.app", who: "For your business", pic: "app-keep", note: "Moving up within 30 days? What you paid comes off.", go: "https://ebuilt.app/", offers: [
+  { id: "app", name: "eBuilt.app", who: "For your business", pic: "h-otto", note: "Moving up within 30 days? What you paid comes off.", go: "https://ebuilt.app/", offers: [
     ["app-missing", "What’s my business missing?", "Free", "7 taps", "See what’s costing you customers, and what to fix first", "Find out", "https://ebuilt.app/my-store", ""],
     ["app-hire", "Hire your first AI employee", "Free", "just your email", "Short videos, one step at a time. AI writes your texts, you tap send", "Start tonight", "https://ebuilt.app/guide", ""],
     ["app-head", "Get it out of your head", "Free", "just your email", "Your whole business on one page, and 3 messages ready to send", "Take a look", "https://ebuilt.app/guides", "Opening soon"],
